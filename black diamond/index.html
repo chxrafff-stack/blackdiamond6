@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>BLACK DIAMOND</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+
+  <div class="logo-box">
+    <img src="logo.png" alt="Logo" id="shopLogo">
+  </div>
+
+  <h1 class="shop-name">BLACK DIAMOND</h1>
+  <p class="bio">متجر احترافي</p>
+
+</header>
+
+
+<!-- SHOP -->
+<section id="shop" class="shop-layout">
+
+  <!-- القائمة الجانبية -->
+  <aside id="categories" class="categories">
+    <h3 class="cat-title">الفئات</h3>
+  </aside>
+
+  <!-- المنتجات -->
+  <main id="products" class="grid"></main>
+
+</section>
+
+
+<!-- ORDER -->
+<section id="order" class="hidden">
+
+  <div class="box order-box">
+    <h2>إتمام الطلب</h2>
+
+    <div class="form-group">
+      <label>الاسم الكامل</label>
+      <input id="cname" type="text">
+    </div>
+<div class="form-group">
+  <label>رقم الهاتف</label>
+  <input id="cphone" type="tel" placeholder="مثال: 0550123456">
+</div>
+
+    <div class="form-group">
+      <label>اختر المقاس</label>
+      <select id="csize"></select>
+    </div>
+
+    <div class="form-group">
+      <label>الولاية</label>
+      <select id="cstate"></select>
+    </div>
+
+    <div class="form-group">
+      <label>البلدية</label>
+      <select id="ccity"></select>
+    </div>
+
+    <div class="price-box">
+      <div>سعر المنتج: <span id="pPrice">0</span> دج</div>
+      <div>سعر التوصيل: <span id="dPrice">0</span> دج</div>
+      <b>المجموع الكلي: <span id="tPrice">0</span> دج</b>
+    </div>
+
+    <button onclick="confirmOrder()">✔ تأكيد الطلب</button>
+    <button onclick="backToShop()">↩ رجوع</button>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="hidden">
+  <h2>لوحة القيادة</h2>
+
+  <div class="box">
+    <input id="pname" placeholder="اسم المنتج">
+    <input id="pcat" placeholder="الصنف">
+    <input id="pprice" type="number" placeholder="السعر">
+    <input id="pimg" type="file">
+
+    <div class="sizes">
+      <label><input type="checkbox" value="S"> S</label>
+      <label><input type="checkbox" value="M"> M</label>
+      <label><input type="checkbox" value="L"> L</label>
+      <label><input type="checkbox" value="XL"> XL</label>
+    </div>
+
+    <button onclick="addProduct()">حفظ المنتج</button>
+  </div>
+
+  <h3>المنتجات</h3>
+  <table>
+    <thead>
+      <tr><th>صورة</th><th>اسم</th><th>سعر</th><th>تحكم</th></tr>
+    </thead>
+    <tbody id="ptable"></tbody>
+  </table>
+<h3>الطلبيات الجديدة</h3>
+
+<table class="orders-table">
+  <thead>
+    <tr>
+      <th>صورة</th>
+      <th>المنتج</th>
+      <th>المقاس</th>
+      <th>الزبون</th>
+      <th>الهاتف</th>
+      <th>الولاية</th>
+      <th>البلدية</th>
+      <th>المجموع</th>
+      <th>التاريخ</th>
+      <th>تحكم</th>
+    </tr>
+  </thead>
+  <tbody id="orders"></tbody>
+</table>
+
+
+
+
+  <button onclick="showDoneOrders()">الطلبيات المكتملة</button>
+  <button onclick="backToShop()">خروج</button>
+</section>
+
+<!-- DONE ORDERS -->
+<section id="doneOrders" class="hidden">
+  <h2>الطلبيات المكتملة</h2>
+  <ul id="doneList"></ul>
+  <button onclick="backToAdmin()">رجوع</button>
+</section>
+
+<!-- LOGIN -->
+<div id="loginBox" class="modal">
+  <div class="modal-box">
+    <input id="pass" type="password" placeholder="كلمة السر">
+    <button onclick="login()">دخول</button>
+  </div>
+</div>
+
+<script src="states.js"></script>
+<script src="script.js"></script>
+<!-- APP FOOTER -->
+<footer class="app-footer">
+
+  <div class="footer-social">
+
+    <!-- TikTok -->
+    <a
+      href="https://www.facebook.com/profile.php?id=61568398062378&mibextid=wwXIfr&mibextid=wwXIfr"
+      target="_blank"
+      class="social-item tiktok"
+    >
+      <i class="fa-brands fa-tiktok"></i>
+      <span>TikTok</span>
+    </a>
+
+    <!-- Instagram -->
+    <a
+      href="https://www.instagram.com/black_diamond0010"
+      target="_blank"
+      class="social-item instagram"
+    >
+      <i class="fa-brands fa-instagram"></i>
+      <span>Instagram</span>
+    </a>
+
+    <!-- Facebook -->
+    <a
+      href="https://www.facebook.com/profile.php?id=61568398062378&mibextid=wwXIfr&mibextid=wwXIfr"
+      target="_blank"
+      class="social-item facebook"
+    >
+      <i class="fa-brands fa-facebook-f"></i>
+      <span>Facebook</span>
+    </a>
+
+  </div>
+
+  <div class="footer-copy">
+    © 2025 BLACK DIAMOND – كل الحقوق محفوظة
+  </div>
+
+</footer>
+
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    push,
+    onValue,
+    update,
+    remove
+  } from
+    "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCpxL4JQ7ngx0uyWdkik4Is7o5XaJEyLwE",
+    authDomain: "black-diamond-c2d74.firebaseapp.com",
+    databaseURL: "https://black-diamond-c2d74-default-rtdb.firebaseio.com",
+    projectId: "black-diamond-c2d74",
+    storageBucket: "black-diamond-c2d74.appspot.com",
+    messagingSenderId: "658692434702",
+    appId: "1:658692434702:web:97b8aec7c915626c7a455f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // نجعل Firebase متاح في script.js
+  window.db = db;
+  window.ref = ref;
+  window.push = push;
+  window.onValue = onValue;
+  window.update = update;
+  window.remove = remove;
+</script>
+
+</body>
+</html>
+
+
+
+
+

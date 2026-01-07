@@ -1,0 +1,694 @@
+/* =======================
+   RESET + BASE
+======================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Tahoma", Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+}
+
+/* =======================
+   HEADER / LOGO
+======================= */
+.header,
+.main-header {
+  background: linear-gradient(
+    270deg,
+    #6d28d9,
+    #3b82f6,
+    #9333ea
+  );
+  background-size: 400% 400%;
+  animation: headerGlow 10s ease infinite;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+@keyframes headerGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.shop-name,
+.header h1 {
+  font-size: 34px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 20px rgba(147,51,234,0.8);
+}
+
+/* =======================
+   LAYOUT
+======================= */
+#shop,
+#order,
+#admin,
+#doneOrders {
+  width: 100%;
+  padding: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =======================
+   PRODUCT GRID & CARDS
+======================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.card h4,
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-weight: bold;
+  color: #4f46e5;
+  margin-bottom: 10px;
+}
+
+/* =======================
+   BUTTONS (GLOBAL)
+======================= */
+button {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* Primary */
+button,
+.card button {
+  background: linear-gradient(135deg, #6d28d9, #3b82f6);
+  color: white;
+  box-shadow: 0 6px 16px rgba(59,130,246,0.4);
+}
+
+button:hover {
+  box-shadow: 0 8px 22px rgba(109,40,217,0.6);
+}
+
+/* Success */
+button.success {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+/* Danger */
+button.danger {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+/* =======================
+   FORMS / BOXES
+======================= */
+.box {
+  max-width: 380px;
+  margin: 30px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+/* =======================
+   ADMIN TABLE
+======================= */
+table {
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  margin-top: 15px;
+}
+
+th {
+  background: linear-gradient(135deg,#6d28d9,#3b82f6);
+  color: white;
+  padding: 12px;
+  font-size: 14px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+td img {
+  border-radius: 8px;
+}
+
+/* =======================
+   ORDERS LIST
+======================= */
+.order-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  background: #eef2ff;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 14px;
+  align-items: center;
+}
+
+/* =======================
+   MODAL (LOGIN)
+======================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999; /* مهم جدًا */
+}
+
+
+.modal-box {
+  width: 280px;
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+/* =======================
+   ORDER PAGE STYLING
+======================= */
+
+/* حاوية صفحة الشراء */
+#order {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80vh;
+}
+
+/* كرت الطلب الرئيسي */
+#order .box {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* عنوان الصفحة */
+#order h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #4f46e5;
+  font-size: 22px;
+}
+
+/* مدخلات الطلب */
+#order input,
+#order select {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 10px;
+}
+
+/* كرت الأسعار */
+.price-box {
+  background: linear-gradient(
+    135deg,
+    #eef2ff,
+    #f5f3ff
+  );
+  padding: 16px;
+  border-radius: 14px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* السطر الأخير (المجموع) */
+.price-box b {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #1e1b4b;
+}
+
+/* زر تأكيد الطلب */
+#order button:first-of-type {
+  margin-top: 10px;
+  background: linear-gradient(135deg,#16a34a,#22c55e);
+  box-shadow: 0 6px 18px rgba(34,197,94,0.5);
+}
+
+/* زر الرجوع */
+#order button:last-of-type {
+  margin-top: 8px;
+  background: linear-gradient(135deg,#6b7280,#9ca3af);
+  box-shadow: 0 6px 18px rgba(107,114,128,0.4);
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 480px) {
+  #order .box {
+    margin: 20px 10px;
+    padding: 18px;
+  }
+}
+/* =======================
+   ORDER FORM LABELS
+======================= */
+
+.order-box {
+  max-width: 420px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #374151;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+}
+/* =======================
+   جدول الطلبيات (لوحة القيادة)
+======================= */
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.orders-table th {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.orders-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.orders-table tr:hover {
+  background: #f5f7ff;
+}
+
+/* صورة المنتج */
+.order-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* أزرار التحكم */
+.order-actions button {
+  margin: 2px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+/* =======================
+   SHOP LAYOUT
+======================= */
+
+.shop-layout {
+  display: flex;
+  gap: 20px;
+}
+
+/* القائمة الجانبية */
+.categories {
+  width: 220px;
+  background: linear-gradient(180deg,#4f46e5,#7c3aed);
+  padding: 16px;
+  border-radius: 18px;
+  height: fit-content;
+  box-shadow: 0 10px 30px rgba(79,70,229,0.35);
+}
+
+.cat-title {
+  color: white;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* أزرار الفئات */
+.categories button {
+  width: 100%;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border-radius: 10px;
+}
+
+.categories button:hover {
+  background: rgba(255,255,255,0.3);
+}
+/* =======================
+   LOGO
+======================= */
+
+.logo-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.logo-box img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  background: white;
+}
+.card {
+  background: linear-gradient(180deg,#ffffff,#f5f3ff);
+}
+.card button {
+  background: linear-gradient(135deg,#4f46e5,#7c3aed);
+}
+/* =======================
+   RESPONSIVE SHOP
+======================= */
+
+@media (max-width: 768px) {
+
+  .shop-layout {
+    flex-direction: column;
+  }
+
+  .categories {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .categories button {
+    min-width: 120px;
+    margin-left: 6px;
+    margin-bottom: 0;
+  }
+
+  .cat-title {
+    display: none;
+  }
+}
+/* =======================
+   MOBILE FULL WIDTH
+======================= */
+@media (max-width: 768px) {
+
+  body {
+    background: #f5f7ff;
+  }
+
+  #shop {
+    padding: 10px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 768px) {
+
+  .card {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .card img {
+    height: 180px;
+  }
+
+  .card h4 {
+    font-size: 16px;
+  }
+
+  .card p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 768px) {
+
+  .card button {
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+}
+@media (max-width: 768px) {
+
+  .categories {
+    width: 100%;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .categories button {
+    min-width: 140px;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+}
+@media (max-width: 768px) {
+
+  .logo-box img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .shop-name {
+    font-size: 26px;
+  }
+
+  .bio {
+    font-size: 14px;
+  }
+}
+@media (max-width: 768px) {
+
+  .card {
+    box-shadow: 0 12px 30px rgba(79,70,229,0.25);
+  }
+}
+/* =======================
+   APP FOOTER
+======================= */
+
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background: linear-gradient(135deg,#4f46e5,#7c3aed);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  z-index: 999;
+  box-shadow: 0 -6px 20px rgba(79,70,229,0.4);
+}
+
+/* أيقونات / أسماء السوشيال */
+.footer-social {
+  display: flex;
+  gap: 14px;
+}
+
+.social-item {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.social-item:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* الحقوق */
+.footer-copy {
+  font-size: 12px;
+  opacity: 0.9;
+}
+body {
+  padding-bottom: 80px;
+}
+@media (max-width: 768px) {
+
+  .app-footer {
+    padding: 12px 10px;
+  }
+
+  .social-item {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+  }
+}
+/* =======================
+   SOCIAL ICONS
+======================= */
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.18);
+  transition: all 0.25s ease;
+}
+
+.social-item i {
+  font-size: 16px;
+}
+
+/* تأثير hover */
+.social-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.32);
+}
+
+/* ألوان خفيفة لكل منصة */
+.social-item.tiktok i {
+  color: #ffffff;
+}
+
+.social-item.instagram i {
+  color: #f472b6;
+}
+
+.social-item.facebook i {
+  color: #93c5fd;
+}
+@media (max-width: 768px) {
+
+  .social-item {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .social-item i {
+    font-size: 15px;
+  }
+}
+#shopLogo {
+  cursor: pointer;
+}
